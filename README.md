@@ -6,7 +6,7 @@ Application multiplateforme de gestion d'un restaurant de pizzas, de personnalis
 
 | Couche | Technologie |
 | --- | --- |
-| Application web | React / Vite |
+| Application web | React  |
 | API REST | Java / Spring Boot |
 | Base de données | PostgreSQL |
 | Application mobile | Flutter |
@@ -27,13 +27,13 @@ Application multiplateforme de gestion d'un restaurant de pizzas, de personnalis
     ├── mobile/                   # Contributions Flutter
     ├── COMMUN/
     │   ├── fichiers/             # Socle commun et guide d'installation
-    │   └── tickets_non_assignes.csv
+    │   
     └── Menu_Interfaces/
         ├── fichiers/             # Module menu et interfaces
-        ├── LISEZ_MOI.txt
-        └── tickets.csv
+       
+      
 
-Les répertoires actuels sont conservés pour respecter les contributions et les références existantes. Les modules sont répartis entre le socle commun et les dossiers de contribution ; ce dépôt n'est pas présenté comme une version intégrée testée.
+L
 
 ## Contributions de l'équipe
 
