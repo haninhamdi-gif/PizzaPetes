@@ -1,0 +1,13 @@
+# Ezer Medini
+Fichiers de référence du projet final (pas un historique de contributions).
+Les tickets sont listés dans tickets.csv. Les tâches de conception et de tests nécessitent leurs livrables réels.
+Fichiers du module :
+backend/src/main/java/com/example/pizza_backend/model/Pizza.java
+backend/src/main/java/com/example/pizza_backend/repository/PizzaRepository.java
+backend/src/main/java/com/example/pizza_backend/sprint/AuthMenuController.java
+backend/src/main/java/com/example/pizza_backend/sprint/Registration.java
+backend/src/main/java/com/example/pizza_backend/sprint/model/OptionPizza.java
+backend/src/main/java/com/example/pizza_backend/sprint/repo/OptionPizzaRepository.java
+frontend/src/sprint/AuthRestaurantMenu.jsx
+mobile/lib/auth_restaurant.dart
+Les fichiers communs et les modules voisins peuvent aussi être nécessaires ; ne pas écraser les modifications des autres.

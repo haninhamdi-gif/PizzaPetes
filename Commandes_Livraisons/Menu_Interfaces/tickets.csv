@@ -1,0 +1,24 @@
+﻿Clé de ticket,Résumé,État,Personne assignée,Responsable proposé
+PP-6,V0 du Product Backlog  ,Terminé,Ezer Medini,Ezer Medini
+PP-7,Architecture globale de l’application ,Terminé,Ezer Medini,Ezer Medini
+PP-10,US-01 — Consulter les informations du restaurant,Terminé,Ezer Medini,Ezer Medini
+PP-46,US-07 — Créer un compte client (interface mobile) (Mobile),Terminé,Ezer Medini,Ezer Medini
+PP-47,US-09 — Se déconnecter (client) (Web),Terminé,Ezer Medini,Ezer Medini
+PP-48,US-10 — Se connecter et se déconnecter (client) (Mobile),Terminé,Ezer Medini,Ezer Medini
+PP-49,US-11 — Se connecter et se déconnecter (livreur) (Mobile),Terminé,Ezer Medini,Ezer Medini
+PP-50,US-12 — Se connecter (administrateur) (Web),En cours,Ezer Medini,Ezer Medini
+PP-72,US-34 — Valider les coordonnées et choisir le paiement (Mobile),À faire,Ezer Medini,Ezer Medini
+PP-73,US-35 — Valider la commande (Mobile),À faire,Ezer Medini,Ezer Medini
+PP-83,US-45 — Consulter et modifier son profil livreur (Mobile),À faire,Ezer Medini,Ezer Medini
+PP-92,"US-54 — Gérer le menu, les tailles, les pâtes et les prix (admin) (Web)",Terminé,Ezer Medini,Ezer Medini
+PP-93,"US-55 — Consulter, ajouter et modifier les matières premières (admin) (Web)",Terminé,Ezer Medini,Ezer Medini
+PP-94,US-56 — Lister et filtrer les commandes par statut (admin) (Web),Terminé,Ezer Medini,Ezer Medini
+PP-102,US-64 — Créer un compte livreur (Mobile),Terminé,Ezer Medini,Ezer Medini
+PP-12,US-05 — Créer un compte (Web),Terminé,Ezer Medini,Ezer Medini
+PP-17,Développer l'affichage du menu en React,Terminé,Ezer Medini,Ezer Medini
+PP-22,Développer le formulaire React et la confirmation du mot de passe,Terminé,Ezer Medini,Ezer Medini
+PP-27,Afficher les messages d'erreur côté React,Terminé,Ezer Medini,Ezer Medini
+PP-32,Développer le formulaire React et gérer le token,Terminé,Ezer Medini,Ezer Medini
+PP-34,Préparation du Sprint,Terminé,Ezer Medini,Ezer Medini
+PP-44,US-02 — Consulter les informations du restaurant (Mobile),Terminé,Ezer Medini,Ezer Medini
+PP-45,US-04 — Consulter le menu (interface mobile) (Mobile),Terminé,Ezer Medini,Ezer Medini

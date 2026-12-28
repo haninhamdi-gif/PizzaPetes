@@ -1,0 +1,108 @@
+PIZZA PETE'S V4 - SIMPLIFICATION APPROFONDIE
+===========================================
+Cette version prolonge la V4 simplifiée, elle-même issue de l'archive
+V4 Suivi Restaurant (2)(1) fournie par l'utilisateur.
+
+OBJECTIF
+Rendre le code plus facile à expliquer à la soutenance, sans modifier
+les fonctionnalités, les API, les classes métier ou la structure du projet.
+Le code est plus compact : les lignes inutiles ont été retirées, mais
+les commentaires importants, les indentations et les méthodes sont conservés.
+Les boucles explicites remplacent certains traitements fonctionnels complexes.
+Les méthodes existantes sont réutilisées pour éviter les calculs en double.
+
+BACKEND
+- StockService : recherche et ajout des besoins dans une seule boucle.
+- CustomerOrderController : le calcul final réutilise LigneCommande.getTotal().
+- OrderDeliveryManagementController : recherche du restaurant par liste.
+- FavoritesReportsController : contrôle d'appartenance simplifié, toujours obligatoire.
+- Les signatures des routes REST et les transactions sont inchangées.
+- SprintAuth : mêmes opérations JWT, signature HS256, durée de validité,
+  identification de session, expiration, déconnexion et vérification des rôles.
+  Seule la mise en forme a été raccourcie.
+- BCrypt, verrouillage des données et identifiant de requête sont conservés.
+- Les entités JPA, repositories, propriétés et schéma ne sont pas modifiés.
+
+FRONTEND REACT
+- AuthRestaurantMenu.jsx : formulaires d'inscription/connexion plus faciles à suivre.
+- PizzaBuilder.jsx : catalogue et devis conservés.
+- CartCheckout.jsx : même préparation des articles pour le devis et la commande.
+- HistoryFavorites.jsx : reprise des favoris par boucles explicites ; aucun ajout au
+  panier avant que tous les devis demandés aient réussi.
+- Driver.jsx et AccountsOrdersRestaurantAdmin.jsx : séparation des livraisons et transitions lisibles.
+- Les composants gardent leurs noms, propriétés et affichage.
+
+FLUTTER
+- cart_checkout.dart : préparation commune des articles pour le devis et la commande.
+- history_favorites.dart : reprise des commandes et favoris avec boucles explicites.
+- driver_deliveries.dart : séparation des offres et des livraisons avec une seule boucle.
+- Les dossiers Android et Web, routes, JWT et écrans sont conservés.
+
+VERIFICATIONS
+- Analyse syntaxique des 36 fichiers Java : aucune erreur.
+- Routes REST et annotations d'accès/transactions : contrôlées inchangées.
+- SprintAuth : contenu identique à la précédente version hors mise en forme.
+- Calcul des prix Java : 2160 cas identiques (repositories simulés).
+- Gestion du stock : 1500 comparaisons identiques (repositories simulés).
+- Catalogue : 64 scénarios de filtrage React identiques.
+- API JS : 35 comparaisons réussies ; panier JS : 683 comparaisons réussies.
+- Fichiers JS : analyse syntaxique réussie.
+La compilation intégrale Spring Boot/React/Flutter et une démonstration
+avec PostgreSQL restent à effectuer sur le PC de l'utilisateur.
+
+LANCEMENT
+Ouvrir README.md. Trois terminaux dans cet ordre :
+1. Dans backend :
+   powershell -ExecutionPolicy Bypass -File .\lancer-backend.ps1
+2. Dans frontend :
+   powershell -ExecutionPolicy Bypass -File .\LANCER_WEB.ps1
+3. Dans mobile :
+   powershell -ExecutionPolicy Bypass -File .\LANCER_MOBILE.ps1
+
+Les dépendances générées ne sont pas incluses (node_modules, target, dist,
+build, .dart_tool). Elles sont régénérées au lancement.
+Aucune modification de la base PostgreSQL existante n'a été effectuée.
+Conserver l'ancienne archive jusqu'à ce que le scénario de démonstration
+du README soit testé intégralement.
+
+VERSION DEBUTANT - TROISIEME PASSAGE
+====================================
+Les traitements métier ont été réécrits en boucles for, if/else et
+petites méthodes nommées pour faciliter leur explication.
+
+Java :
+- OrderDeliveryManagementController : transitions de commande et de livraison avec if/else ;
+  contrôle des coordonnées du client maintenu ; recherche de ville explicite.
+- Inputs : vérification d'un choix avec une boucle for.
+- StockService, SprintAuth (JWT), Registration, CustomerOrderController et PizzaPricingService
+  restent exactement identiques à la version précédente.
+
+React :
+- cart.js : fonctions de validation, suppression et gestion des garnitures
+  avec des boucles simples.
+- shared.jsx : findById et describeItems, réutilisées dans les pages.
+- HH, LZ, MG, OI, DH et Tracking : recherche, préparation des données et
+  suivi avec des conditions et boucles explicites.
+- Les map() restant dans le JSX servent à afficher les listes de composants.
+
+Flutter :
+- Les listes de widgets sont construites avec for au lieu de map/where.
+- Une méthode cartCard affiche chaque ligne du panier.
+- Aucun changement des API, de l'ordre des actions, des champs envoyés
+  ou des calculs du prix serveur.
+
+CONTROLES DE CE TROISIEME PASSAGE
+- Routes REST/annotations de transaction et d'accès : identiques.
+- 36 fichiers Java : syntaxe analysée sans erreur.
+- 1152 comparaisons des transitions Java (ancien/nouveau code) identiques.
+- 450 comparaisons des nouvelles fonctions JS (garnitures, validation,
+  suppression, recherche, descriptions) identiques.
+- 2160 cas de prix simulés, 64 cas de catalogue, 35 cas API JS,
+  683 cas panier : comparaisons réussies.
+- Comme précédemment, la compilation intégrale et la démonstration
+  PostgreSQL sur le PC restent nécessaires.
+
+Cette version privilégie la compréhension : certaines boucles explicites
+prennent plus de lignes que les expressions raccourcies. Ce n'est pas
+une suppression de fonctionnalités. La sécurité JWT et les transactions
+restent des notions techniques à connaître pour la soutenance.
