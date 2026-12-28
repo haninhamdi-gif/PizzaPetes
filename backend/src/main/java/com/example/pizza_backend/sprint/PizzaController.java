@@ -12,10 +12,10 @@ import com.example.pizza_backend.sprint.model.LigneCommande;
 
 @RestController
 @RequestMapping("/api/sprint2")
-public class PizzaQuoteController {
-    final PizzaPricingService service;
+public class PizzaController {
+    final PrixService service;
 
-    public PizzaQuoteController(PizzaPricingService service) {
+    public PizzaController(PrixService service) {
         this.service = service;
     }
 

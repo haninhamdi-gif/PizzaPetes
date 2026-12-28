@@ -8,6 +8,7 @@ class MenuPage extends StatefulWidget {
   final Run run;
   final ValueChanged<Map<String, dynamic>> add;
   final bool logged;
+  final VoidCallback onCart;
 
   const MenuPage({
     super.key,
@@ -15,6 +16,7 @@ class MenuPage extends StatefulWidget {
     required this.run,
     required this.add,
     required this.logged,
+    required this.onCart,
   });
 
   @override
@@ -88,10 +90,12 @@ class _MenuPageState extends State<MenuPage> {
       pate = pick('PATE');
       sauce = pick('SAUCE');
       quantity = 1;
-      final g = pick('GARNITURE');
       toppings = [];
-      if (surprise && g != null && p['customizable'] == true) {
-        toppings.add(g);
+      // Surprise me : 2 à 4 garnitures différentes au hasard (RG-06)
+      if (surprise && p['customizable'] == true) {
+        final names = options(data, 'GARNITURE').toList()..shuffle();
+        final count = 2 + Random().nextInt(3);
+        toppings.addAll(names.take(count));
       }
     });
   }
@@ -114,6 +118,7 @@ class _MenuPageState extends State<MenuPage> {
             'mode': order['mode']
           });
         }
+        if (mounted) widget.onCart();
         return;
       }
       final favorites = await widget.api.call('/favorites') as List;
@@ -122,6 +127,7 @@ class _MenuPageState extends State<MenuPage> {
       final line = await widget.api.call('/quote',
         method: 'POST', body: lineInput(favorites.last));
       widget.add(Map<String, dynamic>.from(line));
+      if (mounted) widget.onCart();
     });
   }
 

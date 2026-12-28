@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { api } from './api';
 import { State, useLoad, lineInput, money } from './shared';
-import { splitGarnitures, changeGarnitures, validQuantity } from './cart';
+import { splitGarnitures, changeGarnitures, validQuantity, quoteFavorite } from './cart';
 
 const photos = [
   'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=650&auto=format&fit=crop',
@@ -32,8 +32,8 @@ function random(list) {
   return list[Math.floor(Math.random() * list.length)];
 }
 
-export function PizzaBuilder({
-  add, token, user, run, onCart, onHistory, onTracking, busy
+export function PersonnalisationPizza({
+  add, token, user, run, onCart, onTracking, busy
 }) {
   const pizzas = useLoad(() => api('/pizzas'));
   const restaurant = useLoad(() => api('/restaurant'), [], 10000);
@@ -126,13 +126,24 @@ export function PizzaBuilder({
       }
       return option?.name || '';
     }
+    // Surprise me : 2 à 4 garnitures différentes au hasard (RG-06)
+    function pickGarnitures() {
+      const names = list('GARNITURE').map(o => o.name);
+      const count = 2 + Math.floor(Math.random() * 3);
+      const chosen = [];
+      while (names.length && chosen.length < count) {
+        const index = Math.floor(Math.random() * names.length);
+        chosen.push(names.splice(index, 1)[0]);
+      }
+      return chosen.join(',');
+    }
     setSelected(pizza);
     setDraft({
       taille: pick('TAILLE'),
       pate: pick('PATE'),
       sauce: pick('SAUCE'),
       quantite: 1,
-      garnitures: surprise && pizza.customizable ? pick('GARNITURE') : ''
+      garnitures: surprise && pizza.customizable ? pickGarnitures() : ''
     });
     setMode('EMPORTER');
     setFavorite(false);
@@ -142,6 +153,33 @@ export function PizzaBuilder({
   function surprise() {
     if (customizable.length)
       openPizza(random(customizable), true);
+  }
+
+  // Recommander la dernière commande favorite au tarif actuel
+  function reorder() {
+    run(async () => {
+      const whole = await api('/order-favorites', 'GET', undefined, token);
+      if (whole.length) {
+        const order = whole[whole.length - 1].order;
+        const requests = [];
+        for (const item of order.items) {
+          requests.push(quoteFavorite(item,
+            input => api('/quote', 'POST', input), order.mode));
+        }
+        const lines = await Promise.all(requests);
+        for (const line of lines) {
+          add(line);
+        }
+      } else {
+        const favorites = await api('/favorites', 'GET', undefined, token);
+        if (!favorites.length)
+          throw Error('Vous n’avez pas encore de favori.');
+        add(await quoteFavorite(favorites[favorites.length - 1],
+          input => api('/quote', 'POST', input)));
+      }
+      onCart();
+      return 'Favori ajouté au panier au tarif actuel.';
+    });
   }
 
   function update(key, value) {
@@ -196,7 +234,7 @@ export function PizzaBuilder({
           Surprise me
         </button>
         {client && <>
-          <button className="outline" onClick={onHistory}>
+          <button className="outline" disabled={busy} onClick={reorder}>
             Re-order my fave
           </button>
           <button className="green" onClick={onTracking}>

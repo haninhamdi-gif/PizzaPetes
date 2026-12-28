@@ -28,7 +28,7 @@ import com.nimbusds.jwt.JWTClaimsSet;
 import com.nimbusds.jwt.SignedJWT;
 
 @Service
-public class SprintAuth {
+public class AuthService {
     public final UtilisateurRepository users;
     public final BCryptPasswordEncoder passwords;
 
@@ -42,7 +42,7 @@ public class SprintAuth {
             new ConcurrentHashMap<>();
 
     // Initialisation du service de sécurité
-    public SprintAuth(
+    public AuthService(
             UtilisateurRepository users,
             BCryptPasswordEncoder passwords,
             @Value("${app.jwt.secret:}") String secret,

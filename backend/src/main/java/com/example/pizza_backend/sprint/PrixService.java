@@ -15,11 +15,11 @@ import org.springframework.stereotype.Service;
 import static com.example.pizza_backend.sprint.Inputs.*;
 
 @Service
-public class PizzaPricingService {
+public class PrixService {
     final PizzaRepository pizzas;
     final OptionPizzaRepository options;
 
-    public PizzaPricingService(PizzaRepository p, OptionPizzaRepository o) {
+    public PrixService(PizzaRepository p, OptionPizzaRepository o) {
         pizzas = p;
         options = o;
     }
